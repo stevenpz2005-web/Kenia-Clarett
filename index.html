@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Para Ti</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+  color: white;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.stars {
+  width: 2px;
+  height: 2px;
+  background: white;
+  position: absolute;
+  animation: blink 2s infinite alternate;
+}
+
+@keyframes blink {
+  from {opacity: 0.3;}
+  to {opacity: 1;}
+}
+
+.content {
+  z-index: 1;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  margin-top: 20px;
+  cursor: pointer;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="content">
+<h1>Entre millones de personas...</h1>
+<p>Justo tú apareciste en mi historia.</p>
+<button onclick="showMessage()">¿Te quedas conmigo en el próximo capítulo?</button>
+<p id="hidden" style="display:none; margin-top:20px; font-size:20px;">
+Me gustas más de lo que imaginé… 💫
+</p>
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("hidden").style.display = "block";
+}
+
+for(let i=0;i<100;i++){
+  let star = document.createElement("div");
+  star.className="stars";
+  star.style.top=Math.random()*100+"%";
+  star.style.left=Math.random()*100+"%";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+  </html>
